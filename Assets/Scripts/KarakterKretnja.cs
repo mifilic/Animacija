@@ -26,6 +26,20 @@ public class Move : MonoBehaviour
         Vector3 movement = new Vector3(horizontal, 0f, 0f);
         transform.position += movement * Time.deltaTime * moveSpeed;
 
+        // Okretanje lika lijevo/desno pomoæu SpriteRenderer-a
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            if (horizontal > 0.01f)
+            {
+                spriteRenderer.flipX = false; // Okrenut u desno
+            }
+            else if (horizontal < -0.01f)
+            {
+                spriteRenderer.flipX = true; // Okrenut u lijevo
+            }
+        }
+
         // Slanje vrijednosti u Animator za kretanje
         if (GetComponent<Animator>() != null)
         {
